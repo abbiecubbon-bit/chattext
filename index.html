@@ -30,18 +30,19 @@
   h1 {
     font-family: 'Poppins', sans-serif;
     font-weight: 900;
-    font-size: 150px;
-    line-height: 3;
+    font-size: 100px;
+    line-height: 1;
     display: inline-block;
     margin: 0;
     white-space: nowrap;
     text-transform: uppercase;
     transform-origin: center top;
+    color: #FFFFFF;
   }
 
   h1 span {
     display: inline-block;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.15s ease, opacity 0.2s ease;
     cursor: default;
   }
 </style>
@@ -53,7 +54,7 @@
 </div>
 
 <script>
-  const text = 'Welcome back!';
+  const text = 'Hello, you';
   const container = document.getElementById('text-pressure-container');
   const title = document.getElementById('text-pressure-title');
 
@@ -67,7 +68,7 @@
     spans.push(span);
   });
 
-  // Mouse position tracking
+  // Mouse tracking
   const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   const cursor = { x: mouse.x, y: mouse.y };
 
@@ -95,8 +96,9 @@
       const charCenter = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
       const d = dist(mouse, charCenter);
 
-      const move = Math.max(0, 10 - (10 * d / maxDist)); // letter displacement
-      const rot = (Math.random() - 0.5) * move; // random rotation
+      // 20% more exaggerated movement
+      const move = Math.max(0, 12 - (12 * d / maxDist)); // original 10px → 12px
+      const rot = (Math.random() - 0.5) * move;
 
       span.style.transform = `translateY(${-move}px) rotate(${rot}deg)`;
       span.style.opacity = 1;
